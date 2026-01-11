@@ -1,0 +1,24 @@
+const express = require("express");
+const app = express();
+
+app.get("/", (req, res) => {
+  res.send(`
+    <h1>Ghost Shop</h1>
+    <a href="/login">Login com Discord</a>
+  `);
+});
+
+app.get("/login", (req, res) => {
+  const clientId = "1444296305554755736";
+  const redirectUri = encodeURIComponent("https://SEU_REPL_URL/callback");
+
+  res.redirect(
+    `https://discord.com/oauth2/authorize?client_id=${clientId}&response_type=code&scope=identify%20email&redirect_uri=${redirectUri}`
+  );
+});
+
+app.get("/callback", (req, res) => {
+  res.send("Login feito com sucesso");
+});
+
+app.listen(3000, () => console.log("Online"));
